@@ -1,0 +1,68 @@
+<!-- 2572034 - Reginald Cristoval Surya Pratama -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Game - 2572034</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="score-board">
+            <span id="player-score">0</span> - <span id="bot-score">0</span>
+        </div>
+
+        <div class="display-area">
+            <div class="hand-box">
+                <img src="rock.png" id="player-hand" alt="Player">
+                <p>PLAYER</p>
+            </div>
+            <div class="hand-box">
+                <img src="rock.png" id="bot-hand" alt="Bot">
+                <p>BOT</p>
+            </div>
+        </div>
+
+        <h2 id="result-text">GOOD LUCK!</h2>
+
+        <div class="controls">
+            <button onclick="playGame('rock')"><img src="rock.png" alt="Batu"></button>
+            <button onclick="playGame('paper')"><img src="paper.png" alt="Kertas"></button>
+            <button onclick="playGame('scissor')"><img src="scissor.png" alt="Gunting"></button>
+        </div>
+    </div>
+
+    <script>
+        let pScore = 0;
+        let bScore = 0;
+
+        function playGame(pChoice) {
+            const choices = ['rock', 'paper', 'scissor'];
+            const bChoice = choices[Math.floor(Math.random() * 3)];
+
+            document.getElementById('player-hand').src = pChoice + '.png';
+            document.getElementById('bot-hand').src = bChoice + '.png';
+
+            const res = document.getElementById('result-text');
+            if (pChoice === bChoice) {
+                res.innerText = "DRAW!";
+                res.style.color = "black";
+            } else if (
+                (pChoice === 'rock' && bChoice === 'scissor') ||
+                (pChoice === 'paper' && bChoice === 'rock') ||
+                (pChoice === 'scissor' && bChoice === 'paper')
+            ) {
+                pScore++;
+                res.innerText = "PLAYER WIN!";
+                res.style.color = "green";
+            } else {
+                bScore++;
+                res.innerText = "BOT WIN!";
+                res.style.color = "red";
+            }
+            document.getElementById('player-score').innerText = pScore;
+            document.getElementById('bot-score').innerText = bScore;
+        }
+    </script>
+</body>
+</html>

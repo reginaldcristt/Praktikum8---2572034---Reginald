@@ -1,0 +1,48 @@
+<!-- 2572034 - Reginald Cristoval Surya Pratama -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Umur - 2572034</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+        <div class="card shadow p-4" style="width: 500px;">
+            <h2 class="text-center mb-4">Pemeriksaan Umur</h2>
+            <div class="mb-3">
+                <label class="form-label">Masukkan Umur:</label>
+                <input type="number" id="umurInput" class="form-control" placeholder="Masukkan umur anda">
+            </div>
+            <button class="btn btn-primary w-100 mb-3" onclick="periksaUmur()">Periksa</button>
+            <p id="hasilUmur" class="text-center fw-bold"></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function periksaUmur() {
+            const u = parseInt(document.getElementById('umurInput').value);
+            const display = document.getElementById('hasilUmur');
+            
+            if (u <= 0 || isNaN(u)) {
+                display.innerText = "Masa umurnya 0 atau dibawah 0 sih!";
+                display.style.color = "#dc3545";
+            } else if (u >= 1 && u <= 17) {
+                display.innerText = "Kamu masih di bawah umur!";
+                display.style.color = "#0d6efd";
+            } else if (u >= 18 && u <= 59) {
+                display.innerText = "Kamu sudah dewasa!";
+                display.style.color = "#198754";
+            } else if (u >= 60 && u <= 109) {
+                display.innerText = "Kamu sudah lansia!";
+                display.style.color = "#ffc107";
+            } else {
+                display.innerText = "Bisa sih tapi yang serius donk!";
+                display.style.color = "#dc3545";
+            }
+        }
+    </script>
+</body>
+</html>

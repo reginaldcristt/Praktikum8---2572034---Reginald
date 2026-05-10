@@ -1,0 +1,33 @@
+body {
+    font-family: sans-serif; 
+    margin: 0; 
+    padding: 0; 
+}
+
+.game-container { 
+    text-align: center; 
+    margin-top: 50px; 
+}
+
+.score-board { 
+    font-size: 40px; 
+    font-weight: bold; 
+}
+
+.display-area { 
+    display: flex; 
+    justify-content: center; 
+    gap: 50px; margin: 20px; 
+}
+
+.hand-box img { 
+    width: 150px; 
+}
+
+.controls button { 
+    border: 1px solid #ccc; 
+    background: white; 
+    padding: 10px; 
+    cursor: pointer; 
+    border-radius: 8px; 
+}

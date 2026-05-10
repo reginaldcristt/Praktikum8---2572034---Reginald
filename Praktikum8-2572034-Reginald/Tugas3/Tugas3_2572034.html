@@ -1,0 +1,85 @@
+<!-- 2572034 - Reginald Cristoval Surya Pratama -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Changer - 2572034</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>Format Changer</header>
+    
+    <div class="container-boxes">
+        <div id="kotak1" class="box">
+            <h3>Kotak 1</h3>
+            <input type="text" id="text1" placeholder="Ganti teks...">
+        </div>
+        <div id="kotak2" class="box">
+            <h3>Kotak 2</h3>
+            <input type="text" id="text2" placeholder="Ganti teks...">
+        </div>
+        <div id="kotak3" class="box">
+            <h3>Kotak 3</h3>
+            <input type="text" id="text3" placeholder="Ganti teks...">
+        </div>
+    </div>
+
+    <div class="config-panel">
+        <h3>Konfigurasi Warna</h3>
+        <div class="grid-config">
+            <label>Warna Latar Kotak 1:
+                <select id="bg1">
+                    <option value="white">Putih</option>
+                    <option value="red">Merah</option>
+                    <option value="blue">Biru</option>
+                    <option value="green">Hijau</option>
+                    <option value="yellow">Kuning</option>
+                </select>
+            </label>
+            <label>Warna Tulisan Kotak 2:
+                <select id="txt2">
+                    <option value="black">Hitam</option>
+                    <option value="red">Merah</option>
+                    <option value="blue">Biru</option>
+                    <option value="green">Hijau</option>
+                </select>
+            </label>
+            <label>Latar Kotak 3:
+                <select id="bg3">
+                    <option value="white">Putih</option>
+                    <option value="red">Merah</option>
+                    <option value="blue">Biru</option>
+                    <option value="green">Hijau</option>
+                </select>
+            </label>
+            <label>Teks Kotak 3:
+                <select id="txt3">
+                    <option value="black">Hitam</option>
+                    <option value="red">Merah</option>
+                    <option value="blue">Biru</option>
+                </select>
+            </label>
+        </div>
+        <button onclick="terapkanWarna()">Terapkan Warna</button>
+    </div>
+
+    <footer>&copy; 2026 2572034 - Reginald Cristoval Surya Pratama. All rights reserved.</footer>
+
+    <script>
+        function terapkanWarna() {
+            document.getElementById('kotak1').style.backgroundColor = document.getElementById('bg1').value;
+            document.getElementById('kotak2').style.color = document.getElementById('txt2').value;
+            document.getElementById('kotak3').style.backgroundColor = document.getElementById('bg3').value;
+            document.getElementById('kotak3').style.color = document.getElementById('txt3').value;
+
+            for(let i=1; i<=3; i++) {
+                let val = document.getElementById('text' + i).value;
+                if(val !== "") {
+                    document.querySelector('#kotak' + i + ' h3').innerText = val;
+                }
+            }
+            alert("Warna Berhasil Diperbarui!");
+        }
+    </script>
+</body>
+</html>
